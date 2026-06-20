@@ -1,0 +1,675 @@
+/* CSS Variables & Theme Setup */
+:root {
+  --bg-color: #0b0f19;
+  --panel-bg: rgba(22, 28, 45, 0.65);
+  --panel-border: rgba(255, 255, 255, 0.07);
+  --text-primary: #f3f4f6;
+  --text-secondary: #9ca3af;
+  --text-muted: #6b7280;
+  
+  --primary: #00f2fe;
+  --primary-glow: rgba(0, 242, 254, 0.4);
+  --secondary: #4facfe;
+  --accent-gold: #ffd700;
+  --accent-gold-glow: rgba(255, 215, 0, 0.4);
+  
+  --danger: #ff4757;
+  --danger-glow: rgba(255, 71, 87, 0.3);
+  --success: #2ed573;
+  --success-glow: rgba(46, 213, 115, 0.3);
+  
+  --font-sans: 'Outfit', 'Noto Sans KR', sans-serif;
+  --shadow-premium: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem 1rem;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background Decorative Glowing Orbs */
+.glass-bg-decor1 {
+  position: fixed;
+  top: -10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.15) 0%, rgba(79, 172, 254, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+.glass-bg-decor2 {
+  position: fixed;
+  bottom: -10%;
+  right: -10%;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, rgba(255, 71, 87, 0.08) 0%, rgba(255, 215, 0, 0) 70%);
+  z-index: -1;
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+/* App Container */
+.app-container {
+  width: 100%;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Glassmorphism Panel Helper */
+.glass-panel {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-premium);
+  transition: var(--transition-smooth);
+}
+
+/* Header Styling */
+.app-header {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: 24px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.header-main {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.badge {
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  color: #0b0f19;
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.25rem 0.6rem;
+  border-radius: 30px;
+  letter-spacing: 1px;
+  display: inline-block;
+  margin-bottom: 0.5rem;
+  box-shadow: 0 0 12px var(--primary-glow);
+}
+
+h1 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  background: linear-gradient(to right, #ffffff, #d1d5db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Time Card & Clock */
+.time-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  text-align: right;
+  min-width: 160px;
+}
+
+.clock-display {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--primary);
+  text-shadow: 0 0 15px var(--primary-glow);
+  letter-spacing: 1px;
+}
+
+.refresh-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.progress-bar-container {
+  width: 60px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--primary);
+  border-radius: 10px;
+  transition: width 0.1s linear;
+}
+
+#refresh-text {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+/* Simulator Panel */
+.simulator-panel {
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  padding-top: 1rem;
+}
+
+.sim-toggle-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.sim-checkbox {
+  display: none;
+}
+
+.sim-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  user-select: none;
+}
+
+.indicator-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--text-muted);
+  transition: var(--transition-smooth);
+  border: 2px solid #000;
+}
+
+.sim-checkbox:checked + .sim-label .indicator-dot {
+  background: var(--danger);
+  box-shadow: 0 0 8px var(--danger-glow);
+}
+
+.sim-checkbox:checked + .sim-label {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.sim-controls {
+  margin-top: 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: var(--transition-smooth);
+}
+
+.sim-controls.disabled {
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+#sim-time-input {
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: var(--primary);
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 8px;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+#sim-time-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.sim-help-text {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* Favorites Section */
+.favorites-section {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-premium);
+  padding: 1.5rem;
+}
+
+.section-header {
+  margin-bottom: 1rem;
+}
+
+.section-header h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.star-icon.glow {
+  color: var(--accent-gold);
+  text-shadow: 0 0 10px var(--accent-gold-glow);
+}
+
+.favorites-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.empty-favorites {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+}
+
+/* Routes Navigation (Tabs) */
+.routes-navigation {
+  display: flex;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.35rem;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.route-tab {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.85rem;
+  cursor: pointer;
+  border-radius: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  transition: var(--transition-smooth);
+}
+
+.route-tab:hover {
+  color: var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.route-tab.active {
+  background: var(--panel-bg);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--primary);
+  font-weight: 600;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Main Content Area */
+.main-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.route-info-card {
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  box-shadow: var(--shadow-premium);
+}
+
+.route-info-card h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
+.route-info-card p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Stations Section & Timeline Visual */
+.stations-section {
+  position: relative;
+  padding-left: 2rem; /* 타임라인 라인을 위한 패딩 */
+}
+
+.timeline-visual {
+  position: absolute;
+  left: 8px;
+  top: 20px;
+  bottom: 20px;
+  width: 4px;
+  background: linear-gradient(to bottom, var(--primary), var(--secondary));
+  border-radius: 4px;
+  opacity: 0.4;
+  box-shadow: 0 0 10px var(--primary-glow);
+}
+
+.stations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* Station Card Styling */
+.station-card {
+  position: relative;
+  background: var(--panel-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 1.25rem;
+  box-shadow: var(--shadow-premium);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: var(--transition-smooth);
+}
+
+/* Timeline Station Node (둥근 점) */
+.station-card::before {
+  content: '';
+  position: absolute;
+  left: -28px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--bg-color);
+  border: 3px solid var(--primary);
+  box-shadow: 0 0 8px var(--primary-glow);
+  z-index: 1;
+  transition: var(--transition-smooth);
+}
+
+.station-card:hover::before {
+  background: var(--primary);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.station-card:hover {
+  transform: translateX(4px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.6), 0 0 15px rgba(0, 242, 254, 0.05);
+}
+
+.station-info {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.fav-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: var(--transition-smooth);
+  outline: none;
+  padding: 0.2rem;
+  line-height: 1;
+}
+
+.fav-btn:hover {
+  transform: scale(1.2);
+  color: var(--accent-gold);
+}
+
+.fav-btn.active {
+  color: var(--accent-gold);
+  text-shadow: 0 0 8px var(--accent-gold-glow);
+  animation: starPulse 0.3s ease-in-out;
+}
+
+.station-name-wrapper {
+  display: flex;
+  flex-direction: column;
+}
+
+.station-name {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.route-badge {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  margin-top: 0.15rem;
+}
+
+/* Arrival Info Panel */
+.arrival-info {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.next-bus-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.5rem;
+}
+
+.remaining-time {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.remaining-unit {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.arrival-time {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  background: rgba(0, 0, 0, 0.25);
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  font-family: 'Outfit', sans-serif;
+}
+
+/* Soon tag (곧 도착) */
+.remaining-time.soon {
+  color: var(--danger);
+  text-shadow: 0 0 10px var(--danger-glow);
+  animation: textPulse 1s infinite alternate;
+}
+
+/* End of Service */
+.remaining-time.ended {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  font-weight: 500;
+}
+
+.next-next-bus {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.next-next-bus span {
+  font-family: 'Outfit', sans-serif;
+  color: var(--text-primary);
+  margin-left: 0.25rem;
+}
+
+/* Favorite Station Cards (Special visual styles in grid) */
+.favorite-card {
+  background: linear-gradient(135deg, rgba(22, 28, 45, 0.85), rgba(30, 41, 59, 0.5));
+  border: 1px solid rgba(255, 215, 0, 0.15);
+  border-radius: 16px;
+  padding: 1.1rem;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.4);
+  transition: var(--transition-smooth);
+}
+
+.favorite-card:hover {
+  border-color: var(--accent-gold);
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px -8px rgba(0, 0, 0, 0.7), 0 0 15px rgba(255, 215, 0, 0.05);
+}
+
+.fav-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.fav-card-title {
+  display: flex;
+  flex-direction: column;
+}
+
+.fav-card-name {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.fav-card-route {
+  font-size: 0.7rem;
+  color: var(--primary);
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  margin-top: 0.1rem;
+}
+
+.fav-card-body {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  background: rgba(0, 0, 0, 0.2);
+  padding: 0.65rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.fav-card-body .remaining-time {
+  font-size: 1.25rem;
+}
+
+.fav-card-body .arrival-time {
+  font-size: 0.75rem;
+}
+
+.fav-card-next-next {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-align: right;
+  width: 100%;
+}
+
+/* Footer Styling */
+.app-footer {
+  text-align: center;
+  padding: 1.5rem 0;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+/* Keyframes & Animations */
+@keyframes starPulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.4); }
+  100% { transform: scale(1); }
+}
+
+@keyframes textPulse {
+  from { opacity: 0.8; }
+  to { opacity: 1; text-shadow: 0 0 15px var(--danger); }
+}
+
+/* Refresh Highlight Flash (JS에서 적용됨) */
+.flash-refresh {
+  animation: cardFlash 0.5s ease-out;
+}
+
+@keyframes cardFlash {
+  0% { background: rgba(0, 242, 254, 0.15); }
+  100% { background: var(--panel-bg); }
+}
+
+/* Responsive Grid adjustments */
+@media (max-width: 600px) {
+  .header-main {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .time-card {
+    align-items: flex-start;
+    text-align: left;
+    margin-top: 0.5rem;
+  }
+  body {
+    padding: 1rem 0.5rem;
+  }
+  .routes-navigation {
+    font-size: 0.85rem;
+  }
+  .route-tab {
+    padding: 0.65rem 0.25rem;
+    font-size: 0.85rem;
+  }
+  .station-card {
+    padding: 1rem;
+  }
+  .remaining-time {
+    font-size: 1.2rem;
+  }
+}

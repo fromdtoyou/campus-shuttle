@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>캠퍼스 셔틀버스 실시간 정보 시스템</title>
+  <!-- Google Fonts - Outfit & Noto Sans KR -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Style Link -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="glass-bg-decor1"></div>
+  <div class="glass-bg-decor2"></div>
+
+  <div class="app-container">
+    <!-- 헤더 영역 -->
+    <header class="app-header">
+      <div class="header-main">
+        <div class="title-area">
+          <span class="badge">LIVE CAMPUS</span>
+          <h1 id="main-title">셔틀버스 도착 안내</h1>
+        </div>
+        
+        <!-- 실시간 시계 & 리프레시 인디케이터 -->
+        <div class="time-card">
+          <div class="clock-display">
+            <span id="current-time">00:00:00</span>
+          </div>
+          <div class="refresh-status">
+            <div class="progress-bar-container">
+              <div id="refresh-progress" class="progress-bar"></div>
+            </div>
+            <span id="refresh-text">30초 후 갱신</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 가상 시간 시뮬레이터 (테스트용) -->
+      <div class="simulator-panel">
+        <div class="sim-toggle-wrapper">
+          <input type="checkbox" id="sim-enable" class="sim-checkbox">
+          <label for="sim-enable" class="sim-label">
+            <span class="indicator-dot"></span>
+            테스트용 가상 시각 모드 활성화
+          </label>
+        </div>
+        <div id="sim-control-area" class="sim-controls disabled">
+          <input type="time" id="sim-time-input" value="08:30">
+          <span class="sim-help-text">설정한 시각 기준으로 남은 시간이 계산됩니다.</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 즐겨찾기 섹션 (우선 노출) -->
+    <section class="favorites-section">
+      <div class="section-header">
+        <h2><span class="star-icon glow">★</span> 즐겨찾는 정류장</h2>
+      </div>
+      <div id="favorites-container" class="favorites-grid">
+        <!-- 즐겨찾기가 없을 때 표시될 템플릿 -->
+        <div class="empty-favorites">
+          <p>자주 이용하는 정류장 옆의 별표(★)를 누르면 여기에 등록됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 노선 선택 탭 -->
+    <nav class="routes-navigation">
+      <button class="route-tab active" data-route="to-school">
+        <span class="tab-icon">🎓</span> 등교 노선
+      </button>
+      <button class="route-tab" data-route="from-school">
+        <span class="tab-icon">🏡</span> 하교 노선
+      </button>
+      <button class="route-tab" data-route="circulation">
+        <span class="tab-icon">🔄</span> 순환 노선
+      </button>
+    </nav>
+
+    <!-- 노선 상세 정보 & 정류장 목록 -->
+    <main class="main-content">
+      <div class="route-info-card">
+        <h3 id="selected-route-name">등교 노선</h3>
+        <p id="selected-route-desc">지하철역에서 출발하여 캠퍼스 주요 정류장으로 운행합니다.</p>
+      </div>
+
+      <!-- 정류장 목록 -->
+      <section class="stations-section">
+        <div class="timeline-visual"></div>
+        <div id="stations-container" class="stations-list">
+          <!-- JS를 통해 동적 생성됨 -->
+        </div>
+      </section>
+    </main>
+
+    <!-- 푸터 -->
+    <footer class="app-footer">
+      <p>© 2026 Campus Shuttle System. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <!-- Scripts -->
+  <script src="timetable.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
